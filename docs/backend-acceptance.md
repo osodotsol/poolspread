@@ -1,4 +1,7 @@
-# PoolSpread – Stage 1 Backend Acceptance Report
+# Backend acceptance record
+
+> Historical engineering record of the backend audit and later fixes, kept for developers and judges. Test counts here are those of each stage; the current baseline is in [testing.md](testing.md).
+
 
 Audit date: 2026-12-14. Scope: `src/lib/**` (19 modules, ~1,250 lines) and the 5 API routes. Frontend, deployment, git history and transactions were not touched.
 
@@ -210,7 +213,7 @@ Scores are the harm if the weakness bites, 3 = high, 1 = low: **S**ecurity, **C*
 
 ### 9.5 Verification after the changes
 
-Run from **PowerShell at `C:\projects\poolspread`** (see the note below).
+Run from **PowerShell at the repository root** (see the note below).
 
 | Check | Result |
 |---|---|
@@ -318,7 +321,7 @@ Types in `src/lib/clientTypes.ts` were updated to match.
 | No fabricated values | failed token absent from `groups`, `symbols` empty on metadata failure, no timestamps invented |
 | Error bodies | no key, URL or upstream text |
 
-### 10.5 Clean-install results (Windows PowerShell, `C:\projects\poolspread`, Node 24.23.0, npm 11.21.3)
+### 10.5 Clean-install results (Windows PowerShell, the repository root, Node 24.23.0, npm 11.21.3)
 
 `node_modules` was deleted first, then:
 
@@ -355,10 +358,10 @@ No open code defect in the backend. Outstanding, all outside the money path:
 
 ---
 
-## 11. CoinGecko coin-list reliability fix (2026-12-15, approved by the product owner)
+## 11. CoinGecko coin-list reliability fix (2026-12-15, approved by the maintainer)
 
 ### 11.1 Defect (reproduced live before the change)
-- `/api/scan?mode=rwa` returned **HTTP 502 `upstream_error`**, stage `rwa_list`, after about 15.1 s, three times in a row (`artifacts/frontend-final/log-rwa-scan-502.txt`).
+- `/api/scan?mode=rwa` returned **HTTP 502 `upstream_error`**, stage `rwa_list`, after about 15.1 s, three times in a row.
 - **Cause:** CoinGecko's `/coins/list?include_platform=true` (~20.8k coins) often took longer than `cgGet`'s 15 s timeout on this connection.
 - **No fallback copy:** the list lived inside the hour-long `cg:rwa` cache, so one failed download meant no tokenized-asset scan at all.
 - **Misclassification:** a timeout while *reading the body* escaped `cgGet`'s try/catch, so it was reported as `upstream_error` ("provider error") rather than `timeout`.
@@ -418,7 +421,7 @@ A stale coin list does not change scan `status` and does not mark any pool stale
 - Pools are re-fetched after 30 s.
 - A stale coin list leaves scan status unchanged.
 
-### 11.4 Results (PowerShell, `C:\projects\poolspread`; no dependency change, so no `npm ci`)
+### 11.4 Results (PowerShell, the repository root; no dependency change, so no `npm ci`)
 
 | Check | Result |
 |---|---|
@@ -457,7 +460,7 @@ A stale coin list does not change scan `status` and does not mark any pool stale
 
 ## 12. Release fixes (2026-12-15): scan deadline, honest metadata errors, persistence, client IP, quota governor
 
-Full detail and test evidence: `RELEASE_FIXES_REPORT.md`. Backend changes only where the audit and the product owner's instruction required them; no financial calculation, Jupiter quote logic or pool-identity rule was changed.
+Full detail and test evidence: [deployment.md](deployment.md) and the test files. Backend changes only where the audit and the maintainer's instruction required them; no financial calculation, Jupiter quote logic or pool-identity rule was changed.
 
 - `scan()` has a hard 240 s budget (`SCAN_DEADLINE_MS`): stages are raced against the remaining time, hung lookups become `timeout` issues (partial), a hung discovery stage is a failed scan, and nothing out of budget is started. Identical concurrent scans share one run, with no result reuse. `maxDuration` 300.
 - `/api/token/<mint>` gained an additive `metaError` so a failed price/metadata lookup is distinguishable from "no price".

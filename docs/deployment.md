@@ -1,13 +1,6 @@
-# PoolSpread: Railway deployment report
+# Deployment (Railway)
 
-Date: 2026-12-15. Deployed with the Railway CLI v5.89.1 from a staging copy of the working tree. Nothing was committed or pushed.
-
-## Public URL
-
-**https://poolspread-production.up.railway.app** (Railway's free subdomain, HTTPS, served from the London edge `lhr1`).
-
-- Landing: `/` · Scanner: `/app` · Token deep link: `/app#<mint>` · Health: `/api/health`
-- Project `poolspread` (`9e407555-b3d2-4500-9d9f-63fe3925792f`), service `poolspread` (`1455f0ae-82ca-4a46-b98c-51b669b93d15`), environment `production`.
+Production: https://poolspread-production.up.railway.app (one Railway service on the free subdomain, HTTPS). Landing `/`, scanner `/app`, token deep link `/app#<mint>`, health `/api/health`.
 
 ## 1. Status
 
@@ -75,25 +68,12 @@ Queried from Railway's API (no card details read):
 6. Only one service instance exists, so rate-limit counters and the CoinGecko daily call counter are per process and reset on restart.
 7. The running service is a snapshot of the staging copy. Changes to the working tree need another `railway up` (steps below).
 
-## 6. How to redeploy / operate
+## How to redeploy
 
 ```powershell
-# CLI binary used here (v5.89.1, official GitHub release):
-# (a local copy of the official GitHub release was used; GitHub downloads were very slow here)
-# install normally: npm i -g @railway/cli   (or scoop/winget)
+npm i -g @railway/cli   # or scoop/winget
 railway login
-railway link          # pick project "poolspread"
-railway up --service poolspread   # from a folder containing src, tests, vendor and the config files (no node_modules, no .env*)
+railway link          # pick the project
+railway up --service poolspread   # from a folder with src, tests, vendor and the config files (no node_modules, no .env*)
 railway logs --service poolspread
-railway domain        # shows poolspread-production.up.railway.app
 ```
-
-## 7. Submission checklist
-
-- [ ] Open https://poolspread-production.up.railway.app in a normal browser and a phone: landing live preview, `/app` scanner, one token page, one quote (use a public address).
-- [ ] If a real wallet is handy (Phantom/Solflare): connect and quote once.
-- [ ] In the Railway dashboard confirm the Usage page shows well under $5 and no payment method; set a reminder for day 25 to downgrade the workspace to **Free** (no card).
-- [ ] Decide on a licence (no LICENSE file yet) and add it to the repo.
-- [ ] Commit the work when you decide (everything is still uncommitted: 29+ paths). Suggested: one commit, then push to a public repo for the submission. Do not commit `.env.local` (git-ignored).
-- [ ] Submission pack: the live URL, the repo link, README (updated with deploy section), a 60-90 s screen recording (landing -> scanner -> token -> quote -> outcome), and the reports: `FINAL_RELEASE_READINESS_REPORT.md`, `RELEASE_FIXES_REPORT.md`, `RAILWAY_DEPLOYMENT_REPORT.md`, `BACKEND_ACCEPTANCE_REPORT.md`, `FRONTEND_FINAL_REFINEMENT_REPORT.md`.
-- [ ] Say plainly in the submission text: quotes only, nothing is signed or executed, no profit promise; no `verified_positive` quote has been observed live, and every live quote so far was `not_profitable` or `unverified`.

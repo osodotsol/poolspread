@@ -145,7 +145,7 @@ The browser talks only to its own origin (the Content-Security-Policy enforces `
 | **Jupiter Swap API V2** (`/build`) | Executable buy and sell quotes | One serialized queue (keyless 0.5 RPS: 2.3 s between calls); `dexes=<label>`, `dynamicSwap=false`, 50 bps slippage; an optional `maxAccounts` ladder to narrow routes; only successful quotes cached, for 8 s | `tests/jupiter.test.ts`, `tests/twoLeg.test.ts`, `tests/audit.test.ts`; live quotes on production |
 | **Solana RPC** | Token permissions and holder concentration | `getAccountInfo` on the mint, SPL / Token-2022 parsing with extensions; a rate-limited holder lookup returns the mint report with a note instead of failing | `tests/solana.test.ts` (recorded mainnet accounts); live RPC test |
 | **Next.js 16 (App Router), React 19, Tailwind v4** | Pages, route handlers, UI | Thin handlers in `src/app/api`, logic in `src/lib/api/handlers.ts`; client and server share types, and client files may import server modules only as types | `tests/api.test.ts`, `tests/contract.test.ts`, `tests/security.test.ts` |
-| **Railway** | Hosting | One long-lived `next start` service, a 500 MB volume for the coin list, `/api/health` check | `RAILWAY_DEPLOYMENT_REPORT.md` |
+| **Railway** | Hosting | One long-lived `next start` service, a 500 MB volume for the coin list, `/api/health` check | `docs/deployment.md` |
 
 ---
 
@@ -187,24 +187,24 @@ Each row names its environment. Counts belong to their own suite. Evidence is in
 | Check | Environment | Result | Evidence |
 |---|---|---|---|
 | Automated test suite (offline, recorded live fixtures) | Local, Node 24 | **175 passed, 4 skipped** (the 4 live-only tests), 17 files | `npm test`, re-run 15 Dec 2026 |
-| Live tests: RWA scan, most-traded scan with SOL price, Solana RPC mint inspection, live Jupiter two-leg quote | Local against live CoinGecko, Jupiter and Solana RPC | **4/4 passed** (27 s) on the last run; an earlier run the same evening failed the RWA scan while the local connection was crawling (the scan correctly reported *failed*, not empty) | `LIVE=1 npm test`, `RELEASE_FIXES_REPORT.md` |
+| Live tests: RWA scan, most-traded scan with SOL price, Solana RPC mint inspection, live Jupiter two-leg quote | Local against live CoinGecko, Jupiter and Solana RPC | **4/4 passed** (27 s) on the last run; an earlier run the same evening failed the RWA scan while the local connection was crawling (the scan correctly reported *failed*, not empty) | `LIVE=1 npm test` |
 | TypeScript, ESLint, production build | Local | clean, clean, clean | `npm run typecheck`, `npm run lint`, `npm run build` |
-| Production build on Linux | Railway builder, Node 22.23.5 | built and started; health check 200 | `RAILWAY_DEPLOYMENT_REPORT.md` |
-| Cold tokenized-asset scan (first request after deploy, full coin-list download) | Production | **16/16 tokens, 15 groups, `complete`, 5.7 s** | `RAILWAY_DEPLOYMENT_REPORT.md` §3 |
+| Production build on Linux | Railway builder, Node 22.23.5 | built and started; health check 200 | `docs/deployment.md` |
+| Cold tokenized-asset scan (first request after deploy, full coin-list download) | Production | **16/16 tokens, 15 groups, `complete`, 5.7 s** | `docs/deployment.md` §3 |
 | Warm scan; Most Traded scan | Production | 1.7 s; 2.4 s, 16/16, `complete` | same |
 | Restart with the persisted coin list | Production | coin list reported `cached` with the identical original download time; first scan 5.0 s | same |
 | Re-check (read-only, before publishing) | Production, measured from a slow client connection | both scans `complete`, 16/16, 15 and 6 groups, no issues; 8.9 s and 8.7 s end to end | 15 Dec 2026 22:17 UTC |
-| Live quote, SPCX, $250, Raydium CLMM to Orca | Production API | **`not_profitable`**: net -829,110 raw USDC units (-33.1 bps); sell input equal to buy output exactly | `RAILWAY_DEPLOYMENT_REPORT.md` §3 |
+| Live quote, SPCX, $250, Raydium CLMM to Orca | Production API | **`not_profitable`**: net -829,110 raw USDC units (-33.1 bps); sell input equal to buy output exactly | `docs/deployment.md` §3 |
 | Live quote with a stale sell pool | Production API | **`unverified`** (`stale_pool`), as designed | same |
 | Live quote in the browser, SPCX, $250 | Production UI | **`not_profitable`**: $249.38 back, -$0.6188 (-24.7 bps) | `artifacts/railway-production/quote-outcome-live.png` |
 | `verified_positive` outcome | Anywhere live | **Never observed.** Covered only by a synthetic unit test | `tests/twoLeg.test.ts` |
 | Security headers | Production | CSP, HSTS, nosniff, frame denial, referrer and permissions policies present; no `X-Powered-By` | `curl -I`, re-checked 15 Dec 2026 |
-| Client-IP rate limiting | Production | forged `X-Real-IP` / `X-Forwarded-For` discarded by the edge; 200 parallel requests: 143 refused with 429; a forged header did not reset the limit; recovered after 60 s | `RAILWAY_DEPLOYMENT_REPORT.md` §2 |
+| Client-IP rate limiting | Production | forged `X-Real-IP` / `X-Forwarded-For` discarded by the edge; 200 parallel requests: 143 refused with 429; a forged header did not reset the limit; recovered after 60 s | `docs/deployment.md` §2 |
 | Cross-origin quote request | Production | 403 | same |
 | Browser run: landing, scanner, token page, risk panel | Production, headless Edge | 15 scanner rows, 15/15 logos loaded, dynamic page titles, **0 console errors** (so no CSP violations) | `artifacts/railway-production/` |
 | Wallet flow | Production, headless Edge, **mock** Wallet Standard provider | connect, quote with the connected public key (request body: `mint, buyPool, sellPool, sizeUsd, taker`), **0 sign calls**, disconnect | same; this is not a real-wallet test |
 | Responsive layout | Local production build and production | no horizontal overflow at 1440, 820 and 390 px; tablet and phone use a card list | `artifacts/release-final/` |
-| Accessibility basics | Local production build | skip link first in tab order; reduced motion turns off animations; 22 colour pairs meet WCAG AA contrast | `FINAL_RELEASE_READINESS_REPORT.md`, `RELEASE_FIXES_REPORT.md` |
+| Accessibility basics | Local production build | skip link first in tab order; reduced motion turns off animations; 22 colour pairs meet WCAG AA contrast | manual browser checks during release testing (not recorded as repository artifacts) |
 
 **Not verified:** a real wallet extension (Phantom, Solflare), a physical phone, Firefox and Safari, and any live `verified_positive` result.
 
@@ -248,7 +248,7 @@ All are server-only; [`.env.example`](.env.example) lists them with no values. N
 
 ### Deployment
 
-The live app runs as one Railway service: `railway.json` sets the build (`npm run build`), start (`npm run start`, which honours `PORT`) and health check (`/api/health`). Production variables: `COINGECKO_PRO_API_KEY`, `TRUSTED_PROXY=railway`, `DATA_DIR=/data` with a volume mounted at `/data`, and `NODE_OPTIONS=--max-old-space-size=384` for a 512 MB instance. Deploy with `railway up` from a folder containing the sources and config (no `node_modules`, no `.env*`). Measured: peak memory 293 MB, idle CPU under 0.01 vCPU. Full record: [`RAILWAY_DEPLOYMENT_REPORT.md`](RAILWAY_DEPLOYMENT_REPORT.md).
+The live app runs as one Railway service: `railway.json` sets the build (`npm run build`), start (`npm run start`, which honours `PORT`) and health check (`/api/health`). Production variables: `COINGECKO_PRO_API_KEY`, `TRUSTED_PROXY=railway`, `DATA_DIR=/data` with a volume mounted at `/data`, and `NODE_OPTIONS=--max-old-space-size=384` for a 512 MB instance. Deploy with `railway up` from a folder containing the sources and config (no `node_modules`, no `.env*`). Measured: peak memory 293 MB, idle CPU under 0.01 vCPU. Full record: [`docs/deployment.md`](docs/deployment.md).
 
 ---
 
@@ -261,21 +261,22 @@ src/lib/              server logic: coingecko, discovery, jupiter, quoteService,
 src/lib/api/          handlers, request guards and rate limits, input validation
 src/components/       UI: landing/ (hero, live scan, product tour), app/ (scanner, token workspace,
                       execution panel, risk panel, scan status, polling)
+docs/                 architecture, data sources, testing, security, deployment, demo script
 tests/                17 test files; fixtures/ are recorded live provider responses
 vendor/bigint-buffer  bounds-checked pure-JS replacement for a vulnerable native dependency
-artifacts/            production screenshots (railway-production/, release-final/); earlier local evidence folders named in the reports are not published
+artifacts/            production screenshots (railway-production/, release-final/)
 ```
 
 | To check | Read |
 |---|---|
-| Backend design, provider contracts and acceptance results | [`BACKEND_ACCEPTANCE_REPORT.md`](BACKEND_ACCEPTANCE_REPORT.md) |
-| Release audit: hosting, reliability, UX, integration | [`FINAL_RELEASE_READINESS_REPORT.md`](FINAL_RELEASE_READINESS_REPORT.md) |
-| Release fixes and their tests | [`RELEASE_FIXES_REPORT.md`](RELEASE_FIXES_REPORT.md) |
-| Production deployment, edge behaviour and cost | [`RAILWAY_DEPLOYMENT_REPORT.md`](RAILWAY_DEPLOYMENT_REPORT.md) |
-| Frontend design decisions and checks | [`FRONTEND_FINAL_REFINEMENT_REPORT.md`](FRONTEND_FINAL_REFINEMENT_REPORT.md), [`DESIGN_REFERENCE_ANALYSIS.md`](DESIGN_REFERENCE_ANALYSIS.md) |
-| Earlier frontend rounds | [`FRONTEND_REDESIGN_PLAN.md`](FRONTEND_REDESIGN_PLAN.md), [`FRONTEND_REDESIGN_REPORT.md`](FRONTEND_REDESIGN_REPORT.md), [`FRONTEND_INSPECTION_REPORT.md`](FRONTEND_INSPECTION_REPORT.md) |
-| Demo walkthrough | [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) |
-| Submission status | [`FINAL_SUBMISSION_CHECKLIST.md`](FINAL_SUBMISSION_CHECKLIST.md) |
+| All documentation | [`docs/README.md`](docs/README.md) |
+| System diagram and core mechanisms | [`docs/architecture.md`](docs/architecture.md) |
+| CoinGecko, GeckoTerminal, Jupiter and Solana RPC usage | [`docs/data-sources.md`](docs/data-sources.md) |
+| Verified results and evidence | [`docs/testing.md`](docs/testing.md) |
+| Security boundaries and limits | [`docs/security.md`](docs/security.md) |
+| Backend audit record | [`docs/backend-acceptance.md`](docs/backend-acceptance.md) |
+| Production deployment, edge behaviour and cost | [`docs/deployment.md`](docs/deployment.md) |
+| Demo walkthrough | [`docs/demo/DEMO_SCRIPT.md`](docs/demo/DEMO_SCRIPT.md) |
 
 ---
 
