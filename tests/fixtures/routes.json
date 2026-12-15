@@ -1,0 +1,92 @@
+{
+ "source": "recorded live Jupiter /swap/v2/build via validation run 2026-12-14T12:00:52.411Z",
+ "gldx": {
+  "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+  "decimals": 8,
+  "orcaPool": "5tGLudhm9pHtqbtfymvdarbD59AyMyYimXXwbFfzETV9",
+  "rayPool": "78ReVNMLGRWmjtf2HmBoHUe2pRcsctXTTbxJnbhchyze",
+  "buy": {
+   "inAmount": "250000000",
+   "outAmount": "73938718",
+   "minOut": "73569025",
+   "priceImpactPct": "0.0000525532033360942782030392",
+   "route": [
+    {
+     "amm": "5tGLudhm9pHtqbtfymvdarbD59AyMyYimXXwbFfzETV9",
+     "label": "Whirlpool",
+     "in": "250000000",
+     "out": "73938718",
+     "inMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "outMint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+     "pct": 100,
+     "bps": 10000
+    }
+   ]
+  },
+  "sell": {
+   "inAmount": "73938718",
+   "outAmount": "249644727",
+   "minOut": "248396504",
+   "priceImpactPct": "0.0013686107215414428479484358",
+   "route": [
+    {
+     "amm": "78ReVNMLGRWmjtf2HmBoHUe2pRcsctXTTbxJnbhchyze",
+     "label": "Raydium CLMM",
+     "in": "73938718",
+     "out": "249644727",
+     "inMint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+     "outMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pct": 100,
+     "bps": 10000
+    }
+   ]
+  }
+ },
+ "nvdaxMultiHop": {
+  "pool": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+  "usdc": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "nvdax": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+  "route": [
+   {
+    "ammKey": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+    "label": "Raydium CLMM",
+    "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "outputMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "inAmount": "163375000",
+    "outAmount": "126923810",
+    "percent": 65.35,
+    "bps": 6535
+   },
+   {
+    "ammKey": "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+    "label": "Raydium CLMM",
+    "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "inAmount": "47275000",
+    "outAmount": "826296985",
+    "percent": 18.91,
+    "bps": 1891
+   },
+   {
+    "ammKey": "CYbD9RaToYMtWKA7QZyoLahnHdWq553Vm62Lh6qWtuxq",
+    "label": "Raydium CLMM",
+    "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "outputMint": "So11111111111111111111111111111111111111112",
+    "inAmount": "39350000",
+    "outAmount": "687718069",
+    "percent": 15.74,
+    "bps": 1574
+   },
+   {
+    "ammKey": "38rXq2BuwdNcfnwydw6S2srpNK9N4gVzf39f69suPMsF",
+    "label": "Raydium CLMM",
+    "inputMint": "So11111111111111111111111111111111111111112",
+    "outputMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "inAmount": "1514015054",
+    "outAmount": "67306358",
+    "percent": 100,
+    "bps": 10000
+   }
+  ]
+ }
+}

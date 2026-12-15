@@ -1,0 +1,9 @@
+{
+  "name": "bigint-buffer",
+  "version": "1.1.5-poolspread.1",
+  "description": "Pure-JS, bounds-checked replacement for bigint-buffer (GHSA-3gc7-fjrx-p6mg: native toBigIntLE overflow, no upstream patch). Same API, no native addon.",
+  "license": "Apache-2.0",
+  "private": true,
+  "main": "index.js",
+  "types": "index.d.ts"
+}

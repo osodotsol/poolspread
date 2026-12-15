@@ -1,0 +1,336 @@
+{
+ "note": "Live /api/token/ANT… pools recorded 2026-12-15 for gap-consistency regression tests (PoolInfo fields only).",
+ "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+ "pools": [
+  {
+   "address": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+   "name": "ANT / USDC",
+   "dexId": "meteora",
+   "dexName": "Meteora",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 128.8583295319,
+   "reserveUsd": 393356.7,
+   "volumeUsd": {
+    "m5": 93952.870596221,
+    "h1": 6924181.7907851,
+    "h24": 17747247.895545
+   },
+   "txCount": {
+    "m5": 246,
+    "h1": 6933,
+    "h24": 50343
+   },
+   "createdAt": "2026-11-19T19:25:09Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+   "name": "ANT / USDC",
+   "dexId": "raydium-clmm",
+   "dexName": "Raydium (CLMM)",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 128.264093968,
+   "reserveUsd": 3184338.5431,
+   "volumeUsd": {
+    "m5": 78637.5825402841,
+    "h1": 1782857.60344744,
+    "h24": 7419834.9781069
+   },
+   "txCount": {
+    "m5": 75,
+    "h1": 2257,
+    "h24": 22882
+   },
+   "createdAt": "2026-11-19T17:21:55Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+   "name": "ANT / USDC",
+   "dexId": "zerofi",
+   "dexName": "ZeroFi",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 128.2762862059,
+   "reserveUsd": 289009.4378,
+   "volumeUsd": {
+    "m5": 37367.5965028358,
+    "h1": 798409.667761149,
+    "h24": 1779440.28526387
+   },
+   "txCount": {
+    "m5": 56,
+    "h1": 1290,
+    "h24": 3917
+   },
+   "createdAt": "2026-11-19T17:23:24Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+   "name": "ANT / SOL",
+   "dexId": "meteora",
+   "dexName": "Meteora",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "basePriceUsd": 128.9575501694,
+   "reserveUsd": 368907.5289,
+   "volumeUsd": {
+    "m5": 4754.043782427,
+    "h1": 391876.128420219,
+    "h24": 1566298.20497179
+   },
+   "txCount": {
+    "m5": 24,
+    "h1": 949,
+    "h24": 8744
+   },
+   "createdAt": "2026-11-19T14:33:33Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+   "name": "ANT / USDC",
+   "dexId": "humidifi",
+   "dexName": "Humidifi",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 129.0747618661,
+   "reserveUsd": 55306.3129,
+   "volumeUsd": {
+    "m5": 20080.4639195172,
+    "h1": 840019.695916986,
+    "h24": 1513818.06605635
+   },
+   "txCount": {
+    "m5": 32,
+    "h1": 1098,
+    "h24": 1890
+   },
+   "createdAt": "2026-11-20T02:29:56Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+   "name": "ANT / USDC",
+   "dexId": "orca",
+   "dexName": "Orca",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 128.9374054911,
+   "reserveUsd": 111003.7289,
+   "volumeUsd": {
+    "m5": 4858.536895997,
+    "h1": 702312.319851573,
+    "h24": 1394405.22321146
+   },
+   "txCount": {
+    "m5": 55,
+    "h1": 2177,
+    "h24": 16813
+   },
+   "createdAt": "2026-11-19T16:01:38Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "5qQY7HPeubY3aiCkjg3CHErJaoiY5Ve3txJuwhtyjKRH",
+   "name": "ANT / SOL",
+   "dexId": "meteora",
+   "dexName": "Meteora",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "basePriceUsd": 128.3609180869,
+   "reserveUsd": 126296.5557,
+   "volumeUsd": {
+    "m5": 10739.226190951,
+    "h1": 304112.235787655,
+    "h24": 663242.905902759
+   },
+   "txCount": {
+    "m5": 49,
+    "h1": 1554,
+    "h24": 4263
+   },
+   "createdAt": "2026-12-01T17:32:19Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+   "name": "ANT / USDC",
+   "dexId": "meteora",
+   "dexName": "Meteora",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 129.2694598326,
+   "reserveUsd": 495497.7006,
+   "volumeUsd": {
+    "m5": 14369.5338474259,
+    "h1": 154194.328998206,
+    "h24": 514525.64019543
+   },
+   "txCount": {
+    "m5": 6,
+    "h1": 132,
+    "h24": 552
+   },
+   "createdAt": "2026-12-04T00:36:16Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "H5kvZb7eqtPxdP5yWm7SFTrTtF7bHg2wj57qbSDNQb9J",
+   "name": "ANT / SOL",
+   "dexId": "manifest",
+   "dexName": "Manifest",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "basePriceUsd": 128.2780603481,
+   "reserveUsd": null,
+   "volumeUsd": {
+    "m5": 0,
+    "h1": 42.5324631235,
+    "h24": 456855.673221678
+   },
+   "txCount": {
+    "m5": 0,
+    "h1": 3,
+    "h24": 11044
+   },
+   "createdAt": "2026-11-19T17:05:58Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+   "name": "ANT / USDC",
+   "dexId": "meteora",
+   "dexName": "Meteora",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 129.0639825833,
+   "reserveUsd": 79014.9392,
+   "volumeUsd": {
+    "m5": 6140.4823898429,
+    "h1": 107740.111677658,
+    "h24": 358671.262207916
+   },
+   "txCount": {
+    "m5": 32,
+    "h1": 343,
+    "h24": 1294
+   },
+   "createdAt": "2026-11-19T08:22:33Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+   "name": "ANT / SOL",
+   "dexId": "meteora",
+   "dexName": "Meteora",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "So11111111111111111111111111111111111111112",
+   "basePriceUsd": 128.6995491391,
+   "reserveUsd": 36795.5217,
+   "volumeUsd": {
+    "m5": 5898.0781278976,
+    "h1": 83990.0777753427,
+    "h24": 358359.149377698
+   },
+   "txCount": {
+    "m5": 15,
+    "h1": 265,
+    "h24": 1751
+   },
+   "createdAt": "2026-11-18T22:21:26Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "2HmUEB8WXgoC797RPh97the6tnJcpp7kHxpQjZRFTdkv",
+   "name": "ANT / ANTHRP",
+   "dexId": "raydium-clmm",
+   "dexName": "Raydium (CLMM)",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+   "basePriceUsd": 127.7402027935,
+   "reserveUsd": 262757.866,
+   "volumeUsd": {
+    "m5": 220.8476679432,
+    "h1": 16981.6227660466,
+    "h24": 320181.167562062
+   },
+   "txCount": {
+    "m5": 8,
+    "h1": 300,
+    "h24": 3862
+   },
+   "createdAt": "2026-11-20T03:23:43Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+   "name": "ANT / USDC",
+   "dexId": "meteora",
+   "dexName": "Meteora",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 129.2694598326,
+   "reserveUsd": 77407.1158,
+   "volumeUsd": {
+    "m5": 1926.7486865833,
+    "h1": 36302.4555486573,
+    "h24": 159829.96277396
+   },
+   "txCount": {
+    "m5": 23,
+    "h1": 541,
+    "h24": 2761
+   },
+   "createdAt": "2026-11-19T19:22:05Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+   "name": "ANT / USDC",
+   "dexId": "raydium-clmm",
+   "dexName": "Raydium (CLMM)",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "basePriceUsd": 128.9374054911,
+   "reserveUsd": 89937.934,
+   "volumeUsd": {
+    "m5": 1572.9412794469,
+    "h1": 37150.4125819295,
+    "h24": 127535.717156054
+   },
+   "txCount": {
+    "m5": 19,
+    "h1": 501,
+    "h24": 3117
+   },
+   "createdAt": "2026-11-19T17:05:08Z",
+   "fetchedAt": 1797346994750
+  },
+  {
+   "address": "GXYgXnYzGkxqRTEsQ4BuHmesrKmETiM57dZw4q5hfbvo",
+   "name": "ANT / ANTx",
+   "dexId": "manifest",
+   "dexName": "Manifest",
+   "baseMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "quoteMint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+   "basePriceUsd": 128.7245167736,
+   "reserveUsd": null,
+   "volumeUsd": {
+    "m5": 2107.2840515813,
+    "h1": 28502.522855373,
+    "h24": 94780.4362621625
+   },
+   "txCount": {
+    "m5": 74,
+    "h1": 1012,
+    "h24": 4640
+   },
+   "createdAt": "2026-11-19T17:13:58Z",
+   "fetchedAt": 1797346994750
+  }
+ ]
+}

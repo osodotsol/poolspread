@@ -1,26 +1,232 @@
 @import "tailwindcss";
 
+/* PoolSpread – split-tone precision desk */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* milk + sage: warm off-white surfaces tinted towards the brand green, so light and dark sections read as one palette */
+  --canvas: #eef2ea;
+  --surface: #fbfbf6;
+  --surface-2: #f3f5ee;
+  --ink: #18211f;
+  --muted: #61706a;
+  --line: #dbe2d8;
+  --line-strong: #c4cfc2;
+  --milk: #fdfcf7;
+
+  --exec: #122421;
+  --exec-2: #183029;
+  --exec-3: #1f3a33;
+  --exec-line: #2a423c;
+  --exec-ink: #e7efec;
+  --exec-muted: #9db3ac;
+
+  --accent: #167a6b;
+  --accent-ink: #0f5c50;
+  --accent-soft: #d9f0e9;
+  --accent-bright: #5fd3b8;
+
+  /* ---- semantic colour roles (one meaning each, everywhere) ----
+     gain    : verified positive financial outcome
+     loss    : negative financial outcome (a result, NOT an error)
+     caution : warning, uncertainty, unverified, partial data
+     error   : technical failure (request failed, data unavailable)
+     info    : neutral notices                                          */
+  --gain: #0f7b4f;    --gain-soft: #e2f4ea;
+  --loss: #b4432f;    --loss-soft: #fbebe6;
+  --caution: #9a5b00; --caution-soft: #fbefd9;
+  --error: #b42318;   --error-soft: #fde8e6;
+  --info: #2b5f8a;    --info-soft: #e5eef6;
+  /* the same roles on the dark execution surface: text / band background / band border */
+  --gain-d: #8fe8c3;    --gain-d-bg: #173f31;    --gain-d-line: #2f8f68;
+  --loss-d: #f4b4a6;    --loss-d-bg: #2e1f1b;    --loss-d-line: #7a4033;
+  --caution-d: #f3d79a; --caution-d-bg: #2f2817; --caution-d-line: #8a6a2a;
+  --error-d: #f59a90;   --error-d-bg: #3b1a19;   --error-d-line: #a3463d;
+  --accent-bright-hover: #8fe8d0;
+
+  /* legacy names used by tags/notices: kept as aliases of the roles above */
+  --pos: var(--gain);  --pos-soft: var(--gain-soft);
+  --warn: var(--caution); --warn-soft: var(--caution-soft);
+  --neg: var(--error); --neg-soft: var(--error-soft);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-exec: var(--exec);
+  --color-exec-2: var(--exec-2);
+  --color-exec-3: var(--exec-3);
+  --color-exec-line: var(--exec-line);
+  --color-exec-ink: var(--exec-ink);
+  --color-exec-muted: var(--exec-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-bright: var(--accent-bright);
+  --color-pos: var(--pos);
+  --color-pos-soft: var(--pos-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-neg: var(--neg);
+  --color-neg-soft: var(--neg-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-gain: var(--gain); --color-gain-soft: var(--gain-soft);
+  --color-loss: var(--loss); --color-loss-soft: var(--loss-soft);
+  --color-caution: var(--caution); --color-caution-soft: var(--caution-soft);
+  --color-error: var(--error); --color-error-soft: var(--error-soft);
+  --color-gain-d: var(--gain-d); --color-gain-d-bg: var(--gain-d-bg); --color-gain-d-line: var(--gain-d-line);
+  --color-loss-d: var(--loss-d); --color-loss-d-bg: var(--loss-d-bg); --color-loss-d-line: var(--loss-d-line);
+  --color-caution-d: var(--caution-d); --color-caution-d-bg: var(--caution-d-bg); --color-caution-d-line: var(--caution-d-line);
+  --color-error-d: var(--error-d); --color-error-d-bg: var(--error-d-bg); --color-error-d-line: var(--error-d-line);
+  --color-accent-bright-hover: var(--accent-bright-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display-serif), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  isolation: isolate;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+/* one soft gradient behind every page: milk at the top, sage towards the bottom, a faint mint light top-right */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1100px 620px at 88% -8%, rgb(95 211 184 / .16), transparent 62%),
+    radial-gradient(900px 520px at -12% 108%, rgb(22 122 107 / .10), transparent 60%),
+    linear-gradient(180deg, #f5f6ef 0%, #eef2ea 48%, #e7eee7 100%);
+}
+/* light surfaces get the same milk-to-mint wash (semi-transparent, so hover colours still show through) */
+@layer utilities {
+  .bg-surface { background-image: linear-gradient(180deg, rgb(255 255 251 / .6), rgb(217 240 233 / .22)); }
+  .bg-canvas { background-image: linear-gradient(180deg, rgb(245 246 239 / .9), rgb(231 238 231 / .9)); }
+}
+::selection { background: var(--accent-soft); color: var(--ink); }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.exec :focus-visible { outline-color: var(--accent-bright); }
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- motion (all disabled under reduced motion) ---------- */
+:root { --ease-out: cubic-bezier(.2,.7,.2,1); --t-fast: 150ms; --t-base: 200ms; }
+@keyframes ps-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ps-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ps-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes ps-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes ps-spin { to { transform: rotate(360deg); } }
+/* a one-shot highlight when a pool is picked for a leg */
+@keyframes ps-flash { 0% { box-shadow: 0 0 0 0 rgba(22,122,107,.45); } 100% { box-shadow: 0 0 0 6px rgba(22,122,107,0); } }
+@keyframes ps-flash-bg { from { background-color: rgba(95,211,184,.28); } }
+/* indeterminate progress: a bar travelling across a track */
+@keyframes ps-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+
+.ps-enter { animation: ps-rise .28s var(--ease-out) both; }
+.ps-fade { animation: ps-fade .2s ease both; }
+/* short stagger: a long table must never sit half-empty */
+.ps-stagger > * { animation: ps-rise .24s var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 8) * 30ms); }
+.ps-flash { animation: ps-flash .6s ease-out 1; }
+.ps-flash-bg { animation: ps-flash-bg .7s ease-out 1; }
+.ps-progress { position: relative; overflow: hidden; }
+.ps-progress > i { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; animation: ps-indeterminate 1.4s var(--ease-out) infinite; }
+
+/* scroll reveal: only hidden once JS has marked the document (no JS = content simply visible) */
+html[data-motion="on"] .ps-reveal { transition: opacity .5s var(--ease-out), transform .5s var(--ease-out), filter .5s var(--ease-out); }
+html[data-motion="on"] .ps-reveal:not(.is-in) { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+html[data-motion="on"] .ps-reveal.is-in > .ps-reveal-step { animation: ps-rise .4s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+
+/* Landing sections: the next section arrives blurred and comes into focus as it scrolls in (scroll-linked, so it
+   never delays content: it is sharp by the time its top reaches the middle of the screen). Browsers without scroll
+   timelines use the class-based .ps-reveal above instead. */
+@keyframes ps-focus { from { opacity: .3; filter: blur(14px); transform: translateY(36px) scale(.985); } to { opacity: 1; filter: none; transform: none; } }
+@supports (animation-timeline: view()) {
+  html[data-motion="on"] .ps-focus { animation: ps-focus linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  /* inside a focusing section the blocks only rise; the section itself provides the blur */
+  html[data-motion="on"] .ps-focus .ps-reveal:not(.is-in) { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- cursor feedback (fine pointers only, never under reduced motion; armed by <CursorFX>) ---------- */
+/* a soft light that follows the pointer anywhere on the page */
+.ps-halo {
+  position: fixed; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%;
+  pointer-events: none; z-index: 60; opacity: 0; will-change: transform;
+  background: radial-gradient(closest-side, rgb(22 122 107 / .11), rgb(22 122 107 / .045) 45%, transparent 72%);
+  mix-blend-mode: multiply; transition: opacity .3s var(--ease-out), transform .12s var(--ease-out);
+}
+.ps-halo[data-on="1"] { opacity: 1; }
+.ps-halo[data-tone="dark"] { background: radial-gradient(closest-side, rgb(95 211 184 / .16), rgb(95 211 184 / .06) 45%, transparent 72%); mix-blend-mode: screen; }
+/* a single ring on click */
+.ps-ripple { position: fixed; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 1.5px solid rgb(22 122 107 / .55); pointer-events: none; z-index: 61; animation: ps-ripple .55s var(--ease-out) forwards; }
+.ps-ripple[data-tone="dark"] { border-color: rgb(95 211 184 / .7); }
+@keyframes ps-ripple { to { transform: scale(5.5); opacity: 0; } }
+/* cards lift their outline on hover: pure CSS, no per-pointer-move style writes (the old --mx/--my spotlight cost ~17 ms of style recalc per move) */
+[data-spot="card"] { transition: box-shadow .22s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  [data-spot="card"]:hover { box-shadow: 0 0 0 1px rgb(22 122 107 / .18), 0 24px 50px -34px rgb(18 36 33 / .42); }
+}
+
+/* nav links: underline grows from the left on hover / when active */
+.ps-navlink { position: relative; }
+.ps-navlink::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--t-base) var(--ease-out); }
+.ps-navlink:hover::after, .ps-navlink[aria-current="true"]::after { transform: scaleX(1); }
+
+/* smooth <details>: animates height where the browser supports it, opens instantly elsewhere */
+:root { interpolate-size: allow-keywords; }
+details.ps-acc::details-content { height: 0; overflow: clip; transition: height var(--t-base) var(--ease-out), content-visibility var(--t-base) allow-discrete; }
+details.ps-acc[open]::details-content { height: auto; }
+
+/* page transitions between the landing page and the app (React <ViewTransition>) */
+::view-transition-old(.ps-page) { animation: ps-vt-out 150ms ease-in both; }
+::view-transition-new(.ps-page) { animation: ps-vt-in 220ms var(--ease-out) 60ms both; }
+@keyframes ps-vt-out { to { opacity: 0; } }
+@keyframes ps-vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* hero backdrop: fine technical grid */
+.ps-grid-dark { background-image: linear-gradient(to right, rgba(231,239,236,.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(231,239,236,.055) 1px, transparent 1px); background-size: 64px 64px; }
+.ps-hatch { background-image: repeating-linear-gradient(135deg, rgba(231,239,236,.07) 0 1px, transparent 1px 7px); }
+.ps-skeleton {
+  background: linear-gradient(90deg, #eceeec 0px, #f6f7f6 160px, #eceeec 320px);
+  background-size: 800px 100%;
+  animation: ps-shimmer 1.4s linear infinite;
+  border-radius: 6px;
+}
+.exec .ps-skeleton { background: linear-gradient(90deg, #1b332d 0px, #24403a 160px, #1b332d 320px); background-size: 800px 100%; }
+.ps-pulse { animation: ps-pulse 1.2s ease-in-out infinite; }
+.ps-spin { animation: ps-spin .9s linear infinite; }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] > .ps-details-body { animation: ps-rise .25s ease both; }
+details[open] .ps-chevron { transform: rotate(90deg); }
+.ps-chevron { transition: transform .2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html[data-motion="on"] .ps-reveal:not(.is-in) { opacity: 1; transform: none; filter: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---------- wallet adapter, restyled to the desk ---------- */
+.wallet-adapter-button {
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 8px !important;
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+.wallet-adapter-button:not([disabled]):hover { background: var(--accent-ink) !important; }
+.wallet-adapter-button-start-icon { width: 18px !important; height: 18px !important; margin-right: 8px !important; }
+.wallet-adapter-modal-wrapper { font-family: inherit !important; background: var(--exec) !important; }

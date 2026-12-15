@@ -1,0 +1,38 @@
+{
+ "recordedAt": "2026-12-14T12:19:06.310Z",
+ "body": {
+  "data": [
+   {
+    "id": "solana_Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+    "type": "token",
+    "attributes": {
+     "address": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+     "name": "Gold xStock",
+     "symbol": "GLDx",
+     "decimals": 8,
+     "image_url": "https://coin-images.coingecko.com/coins/images/66699/large/Ticker_GLD__Company_Name_Gold__size_200x200_2x.png?1750267259",
+     "coingecko_coin_id": "gold-xstock",
+     "total_supply": "11626493324501.0",
+     "normalized_total_supply": "116264.93324501",
+     "price_usd": "339.3784578285",
+     "fdv_usd": "39457813.7442209",
+     "total_reserve_in_usd": "974635.34182702752508823069",
+     "volume_usd": {
+      "h24": "1416271.9436383"
+     },
+     "market_cap_usd": "9553898.61077366"
+    },
+    "relationships": {
+     "top_pools": {
+      "data": [
+       {
+        "id": "solana_78ReVNMLGRWmjtf2HmBoHUe2pRcsctXTTbxJnbhchyze",
+        "type": "pool"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

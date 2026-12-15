@@ -1,0 +1,237 @@
+{
+ "recordedAt": "2026-12-14T12:22:05.774Z",
+ "note": "live /swap/v2/build responses; instruction payloads trimmed",
+ "buyExact": {
+  "query": {
+   "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "outputMint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+   "amount": "250000000",
+   "dexes": "Whirlpool",
+   "maxAccounts": "16"
+  },
+  "status": 200,
+  "rl": {
+   "remaining": "4",
+   "reset": "1797250939"
+  },
+  "body": {
+   "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "outputMint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+   "inAmount": "250000000",
+   "outAmount": "73731970",
+   "otherAmountThreshold": "73363311",
+   "swapMode": "ExactIn",
+   "slippageBps": 50,
+   "priceImpactPct": "0.0000842973630529502633755928",
+   "routePlan": [
+    {
+     "percent": 100,
+     "bps": 10000,
+     "swapInfo": {
+      "ammKey": "5tGLudhm9pHtqbtfymvdarbD59AyMyYimXXwbFfzETV9",
+      "label": "Whirlpool",
+      "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputMint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+      "inAmount": "250000000",
+      "outAmount": "73731970"
+     }
+    }
+   ],
+   "computeBudgetInstructions": [
+    {
+     "programId": "ComputeBudget111111111111111111111111111111",
+     "accounts": [],
+     "data": "A4UCAAAAAAAA"
+    }
+   ],
+   "setupInstructions": [
+    {
+     "programId": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+    }
+   ],
+   "swapInstruction": {
+    "programId": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+    "accounts": "[trimmed]",
+    "data": "[trimmed]"
+   },
+   "cleanupInstruction": null,
+   "otherInstructions": [],
+   "tipInstruction": null,
+   "addressesByLookupTableAddress": "[trimmed]",
+   "blockhashWithMetadata": {
+    "blockhash": [
+     44,
+     149,
+     111,
+     232,
+     242,
+     169,
+     79,
+     36,
+     26,
+     211,
+     254,
+     204,
+     153,
+     107,
+     207,
+     131,
+     84,
+     61,
+     31,
+     200,
+     224,
+     129,
+     106,
+     42,
+     103,
+     151,
+     204,
+     212,
+     80,
+     173,
+     198,
+     210
+    ],
+    "lastValidBlockHeight": 459411311,
+    "fetchedAt": {
+     "secs_since_epoch": 1797250929,
+     "nanos_since_epoch": 630503424
+    }
+   },
+   "transactionVersion": 0
+  }
+ },
+ "buyMulti": {
+  "query": {
+   "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "outputMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "amount": "250000000",
+   "dexes": "Raydium CLMM"
+  },
+  "status": 200,
+  "rl": {
+   "remaining": "3",
+   "reset": "1797250939"
+  },
+  "body": {
+   "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "outputMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "inAmount": "250000000",
+   "outAmount": "195104164",
+   "otherAmountThreshold": "194128644",
+   "swapMode": "ExactIn",
+   "slippageBps": 50,
+   "priceImpactPct": "0.0014182603606891024161023113",
+   "routePlan": [
+    {
+     "percent": 100,
+     "bps": 10000,
+     "swapInfo": {
+      "ammKey": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+      "label": "Raydium CLMM",
+      "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "inAmount": "250000000",
+      "outAmount": "195104164"
+     }
+    }
+   ],
+   "computeBudgetInstructions": [
+    {
+     "programId": "ComputeBudget111111111111111111111111111111",
+     "accounts": [],
+     "data": "A+sDAAAAAAAA"
+    }
+   ],
+   "setupInstructions": [
+    {
+     "programId": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+    }
+   ],
+   "swapInstruction": {
+    "programId": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+    "accounts": "[trimmed]",
+    "data": "[trimmed]"
+   },
+   "cleanupInstruction": null,
+   "otherInstructions": [],
+   "tipInstruction": null,
+   "addressesByLookupTableAddress": "[trimmed]",
+   "blockhashWithMetadata": {
+    "blockhash": [
+     237,
+     98,
+     123,
+     249,
+     86,
+     27,
+     242,
+     214,
+     193,
+     189,
+     1,
+     85,
+     95,
+     75,
+     240,
+     238,
+     66,
+     179,
+     101,
+     51,
+     64,
+     251,
+     138,
+     145,
+     7,
+     73,
+     201,
+     228,
+     220,
+     12,
+     13,
+     196
+    ],
+    "lastValidBlockHeight": 459411323,
+    "fetchedAt": {
+     "secs_since_epoch": 1797250932,
+     "nanos_since_epoch": 259884285
+    }
+   },
+   "transactionVersion": 0
+  }
+ },
+ "noRoute": {
+  "query": {
+   "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "outputMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "amount": "250000000",
+   "dexes": "Hadron"
+  },
+  "status": 400,
+  "rl": {
+   "remaining": "2",
+   "reset": "1797250939"
+  },
+  "body": {
+   "error": "No routes found"
+  }
+ },
+ "insufficient": {
+  "query": {
+   "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "outputMint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "amount": "25000000000",
+   "dexes": "Whirlpool"
+  },
+  "status": 400,
+  "rl": {
+   "remaining": "1",
+   "reset": "1797250939"
+  },
+  "body": {
+   "error": "Insufficient liquidity"
+  }
+ }
+}
