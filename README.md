@@ -6,7 +6,7 @@ The same Solana token often trades in several pools: Raydium, Orca, Meteora and 
 
 It is for traders sizing a cross-pool trade, LPs and analysts checking how much displayed liquidity is really tradeable, and anyone who wants to see the cost behind a quoted spread before they act. PoolSpread produces quotes only. It never signs, sends or executes a transaction, and it never asks for a private key.
 
-**[Open the live app](https://poolspread-production.up.railway.app)** · [How it works](#experience-poolspread) · [How CoinGecko API is used](#how-coingecko-api-is-used) · [How Solana is used](#how-solana-is-used) · [Verified results](#verified-results) · [Run it](#getting-started) · [Demo video](#links)
+**[Open the live app](https://poolspread-production.up.railway.app)** · [GitHub](https://github.com/osodotsol/poolspread) · **[Watch the 2-minute demo](https://x.com/osodotsol/status/2132987893018697811)** · [How it works](#experience-poolspread) · [How CoinGecko API is used](#how-coingecko-api-is-used) · [How Solana is used](#how-solana-is-used) · [Verified results](#verified-results) · [Run it](#getting-started)
 
 ![PoolSpread landing page with the live tokenized-asset scan](artifacts/railway-production/landing-desktop.png)
 *The live landing page. The scan card is real CoinGecko data fetched when the page loaded: tokenized stocks on Solana, their pool counts (listed / comparable), the observed gap and liquidity.*
@@ -309,5 +309,5 @@ artifacts/            production screenshots (railway-production/, release-final
 
 - Repository: https://github.com/osodotsol/poolspread
 - Live app: https://poolspread-production.up.railway.app
-- Demo video (up to 3 minutes): *to be added*
+- Demo video (2 minutes): https://x.com/osodotsol/status/2132987893018697811
 - Track: [Long Tail: Trading & Financial Markets with CoinGecko Data](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data)
